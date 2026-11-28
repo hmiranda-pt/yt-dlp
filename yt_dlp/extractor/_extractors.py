@@ -1534,6 +1534,7 @@ from .rai import (
     RaiPlaySoundPlaylistIE,
     RaiSudtirolIE,
 )
+from .raidori import RaidoriIE
 from .raywenderlich import (
     RayWenderlichCourseIE,
     RayWenderlichIE,
