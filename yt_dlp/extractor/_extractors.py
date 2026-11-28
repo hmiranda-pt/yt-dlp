@@ -865,6 +865,10 @@ from .kaltura import KalturaIE
 from .kankanews import KankaNewsIE
 from .karaoketv import KaraoketvIE
 from .kelbyone import KelbyOneIE
+from .kemomimirefle import (
+    KemomimirefleIE,
+    KemomimirefleVideosIE,
+)
 from .kenh14 import (
     Kenh14PlaylistIE,
     Kenh14VideoIE,
