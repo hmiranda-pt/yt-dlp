@@ -1,0 +1,52 @@
+# mise configuration for building yt-dlp
+#
+# Usage:
+#   mise trust          # trust this config (required once per file)
+#   mise install        # install the tools below
+#   mise run <task>     # run one of the tasks below
+
+[tools]
+# Python >= 3.11 is required (pyproject.toml: requires-python = ">=3.11")
+python = "3.14"
+# uv manages the Python environment; the repo ships a uv.lock (pyproject requires uv >= 0.10)
+uv = "latest"
+# pandoc is needed by the full `make` (man page generation)
+pandoc = "latest"
+# deno is an optional runtime used by yt-dlp-ejs for JS challenge solving
+deno = "latest"
+
+# Not managed by mise (no core plugin) — needed for the UNIX zipapp build.
+# Preinstalled on virtually all Linux/macOS systems:
+#   zip        - required by `make yt-dlp`
+#   GNU make   - required by `make` / `make yt-dlp`
+
+[tasks.setup]
+description = "Create the venv and install default + dev dependencies"
+run = "uv sync --extra default --extra curl-cffi --group dev"
+
+[tasks."build:zipapp"]
+description = "Build only the platform-independent zipapp binary (needs zip + GNU make)"
+run = "make yt-dlp"
+
+[tasks."build:full"]
+description = "Full build: zipapp binary, man page, completions, etc. (needs pandoc + pytest via setup)"
+run = "make"
+
+[tasks."build:pyinstaller"]
+description = "Build the standalone PyInstaller executable"
+run = [
+    "uv sync --extra default --group pyinstaller",
+    "python devscripts/make_lazy_extractors.py",
+    "python -m bundle.pyinstaller",
+]
+
+[tasks.test]
+description = "Install test dependencies and run the test suite"
+run = [
+    "uv sync --extra default --extra curl-cffi --group test",
+    "python -m devscripts.run_tests",
+]
+
+[tasks.yt-dlp]
+description = "Run yt-dlp from source"
+run = "uv run --extra default python -m yt_dlp ${args}"
