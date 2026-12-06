@@ -622,6 +622,8 @@ The only reliable way to check if a site is supported is to try it.
  - **Karaoketv**: (**Currently broken**)
  - **Katsomo**: (**Currently broken**)
  - **KelbyOne**: (**Currently broken**)
+ - **kemomimirefle**: けもみみれふれ (kemomimirefle.net)
+ - **kemomimirefle:videos**: けもみみれふれ - 動画一覧 (kemomimirefle.net/videos)
  - **Kenh14Playlist**
  - **Kenh14Video**
  - **khanacademy**
